@@ -86,7 +86,7 @@ internal class CustomTabsLauncher @VisibleForTesting constructor(
     val am = activity.getSystemService<ActivityManager>()
     val selfActivityName = ComponentName(activity, activity.javaClass)
     for (appTask in requireNotNull(am).appTasks) {
-      val taskInfo = appTask.taskInfo
+      val taskInfo = appTask.taskInfo ?: continue
       if (selfActivityName != taskInfo.baseActivity || taskInfo.topActivity == null) {
         continue
       }
